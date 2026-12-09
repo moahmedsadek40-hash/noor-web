@@ -50,6 +50,8 @@ N.keepOn=function(on){
 var CFG=null;
 N.saveConfig=function(json){
  try{CFG=JSON.parse(json);lsSet("noor_cfg",CFG)}catch(e){}
+ /* أول فتح: منبعتش إشعار ذكر على طول، نبدأ العد من دلوقتي. */
+ if(!lsGet("noor_last_dhikr",0))lsSet("noor_last_dhikr",Date.now());
  if(!tickTimer)startTicker();
 };
 
