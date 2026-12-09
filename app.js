@@ -978,7 +978,7 @@ function mShow(p,path){
   if(hx)dots+='<i class="mdot hl" style="right:'+hx[0]+'%;top:'+hx[1]+'%"></i>';
  }
  var dim=0;try{dim=(effDark()||S.mstyle=="night")?(+S.mdim||0):0}catch(e){}
- box.innerHTML='<div class="mcard" id="mcard"><img id="mimg" src="'+path+'" style="width:'+w+'%">'+(dim>0?'<i class="mdim" style="opacity:'+(dim/100)+'"></i>':'')+dots+'</div>';
+ box.innerHTML='<div class="mcard" id="mcard" style="--dim:'+(dim/100)+'"><img id="mimg" src="'+path+'" style="max-width:'+w+'%">'+(dim>0?'<i class="mdim" style="opacity:'+(dim/100)+'"></i>':'')+dots+'</div>';
  mSwipe();
 }
 function mMsg(p,kind){

@@ -168,8 +168,8 @@ body[data-theme=paper] .pill.ok{color:#146c4d;border-color:#146c4d;background:rg
 .mlab{flex:1;text-align:center;font-size:13px;line-height:1.5}
 .mnavb{background:var(--card);border:1px solid var(--line);color:inherit;border-radius:12px;font-size:24px;width:42px;height:42px;line-height:1}
 .mbody{min-height:50vh}
-.mcard{position:relative;background:#fff;border-radius:10px;overflow:auto;text-align:center;display:flex;align-items:flex-start;justify-content:center;max-height:calc(100vh - 250px)}
-.mcard img{display:block;margin:0 auto;max-width:100%;max-height:calc(100vh - 250px);width:auto;height:auto}
+.mcard{position:relative;background:#fff;border-radius:10px;overflow:auto;text-align:center;display:flex;align-items:flex-start;justify-content:center;max-height:calc(100vh - 300px)}
+.mcard img{display:block;margin:0 auto;max-width:100%;max-height:calc(100vh - 300px);width:auto;height:auto}
 .mdot{position:absolute;width:10px;height:10px;border-radius:50%;background:#e0483f;box-shadow:0 0 0 3px rgba(0,0,0,.12);transform:translate(50%,-50%)}
 .mrow{display:flex;gap:5px;margin-top:10px;flex-wrap:nowrap;justify-content:center}
 .mrow .btn{flex:0 1 auto;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 9px;font-size:13.5px;min-height:38px;letter-spacing:-.1px}
@@ -258,3 +258,17 @@ label{font-size:var(--t1);margin:var(--s3) 0 6px;font-weight:500;line-height:1.5
 
 /* نسخة الويب: شريط التمرير بلون الثيم بدل الأزرق الافتراضي */
 input[type=range]{accent-color:var(--acc);padding:0;min-height:34px;background:transparent;border:0}
+
+/* شاشات الكمبيوتر: التطبيق عمود في نص الشاشة، وصفحة المصحف تتقري كصفحة كتاب */
+@media (min-width:700px){
+  #app{max-width:880px;margin:0 auto;border-inline:1px solid var(--line)}
+  nav{left:50%;right:auto;transform:translateX(-50%);width:min(100%,880px)}
+  .player{left:50%;right:auto;transform:translateX(-50%);width:min(100%,840px)}
+  .sheet>div{max-width:880px;margin:0 auto}
+  .mcard{background:transparent!important;overflow:visible;max-height:none}
+  .mcard .mdim{display:none}
+  .mcard img{background:#fff;border-radius:8px;box-shadow:0 12px 34px rgba(0,0,0,.35);filter:brightness(calc(1 - var(--dim,0)))}
+  body[data-mstyle="night"] .mcard img{background:#0d0d0d;filter:invert(1) hue-rotate(180deg) brightness(calc(1 - var(--dim,0)))}
+  body[data-mstyle="sepia"] .mcard img{background:#f3e7cf;filter:sepia(.3) brightness(calc(.97 - var(--dim,0)))}
+  main{padding-bottom:110px}
+}
